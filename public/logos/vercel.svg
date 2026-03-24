@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <path d="M22 10L34 30H10L22 10Z" fill="#111111"/>
+  <text x="40" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#111111" letter-spacing="-0.3">Vercel</text>
+</svg>

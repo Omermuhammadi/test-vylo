@@ -34,3 +34,27 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Lead Form Email Setup (Direct SMTP)
+
+The lead form submits to `POST /api/lead` and sends emails directly using SMTP.
+
+1. Copy `.env.example` to `.env.local`.
+2. Fill SMTP values. For Gmail (free), use:
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-gmail-address@gmail.com
+SMTP_PASS=your-16-char-google-app-password
+LEAD_FROM_EMAIL=your-gmail-address@gmail.com
+LEAD_TO_EMAIL=khanomer679@gmail.com
+```
+
+3. Restart the dev server.
+4. Submit a lead form and verify email delivery.
+
+Notes:
+- `SMTP_PASS` is a Google App Password, not your normal Gmail password.
+- Optional: set `WHATSAPP_WEBHOOK_URL` for a server-side WhatsApp notification fallback.

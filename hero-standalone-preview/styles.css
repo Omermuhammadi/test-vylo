@@ -1,0 +1,357 @@
+:root {
+  --bg: #f5f0eb;
+  --fg: #111111;
+  --muted: #3e3a35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+main {
+  min-height: 100vh;
+}
+
+.vylo-hero-preview {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(5.5rem, 9vh, 7.5rem) clamp(1rem, 3vw, 2.5rem)
+    clamp(2.25rem, 4.4vh, 3.5rem);
+}
+
+.vylo-hero-headline-wrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.vylo-hero-headline {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(4.2rem, 14vw, 15.6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.vylo-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: vyloWordIn 0.95s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.vylo-word-1 {
+  animation-delay: 0.06s;
+}
+
+.vylo-word-2 {
+  margin-left: 0.16em;
+  animation-delay: 0.16s;
+}
+
+.vylo-word-3 {
+  animation-delay: 0.3s;
+}
+
+.vylo-tm {
+  font-size: 0.1em;
+  font-weight: 600;
+  margin-left: 0.14em;
+  vertical-align: super;
+  letter-spacing: 0.05em;
+}
+
+.vylo-organic-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vylo-organic-svg {
+  width: min(84vw, 980px);
+  height: min(66vh, 710px);
+  transform-origin: center;
+  animation: vyloRibbonDrift 22s ease-in-out infinite;
+}
+
+.vylo-flow-group {
+  transform-origin: center;
+  animation: vyloRibbonRotate 30s linear infinite;
+}
+
+.vylo-flow-stop {
+  transition: stop-color 400ms linear;
+}
+
+.vylo-flow-stop-1 {
+  stop-color: #e8a090;
+  animation: vyloStop1 40s linear infinite;
+}
+
+.vylo-flow-stop-2 {
+  stop-color: #b8c4f0;
+  animation: vyloStop2 40s linear infinite;
+}
+
+.vylo-flow-stop-3 {
+  stop-color: #90d4b0;
+  animation: vyloStop3 40s linear infinite;
+}
+
+.vylo-flow-path-glow {
+  fill: none;
+  stroke: url(#vyloFlowGradient);
+  stroke-width: 164;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#vyloGlow);
+  opacity: 0.36;
+}
+
+.vylo-flow-path {
+  fill: none;
+  stroke: url(#vyloFlowGradient);
+  stroke-width: 132;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vylo-flow-highlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 24;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  filter: blur(0.6px);
+}
+
+.vylo-hero-subtitle-wrap {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.vylo-hero-subtitle {
+  margin: 0;
+  max-width: 54rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.plan-panel {
+  background: #fff9f2;
+  border-top: 1px solid #e6dccf;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.plan-panel h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+}
+
+.plan-panel ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: 62rem;
+  color: #4f4a43;
+  line-height: 1.6;
+}
+
+@keyframes vyloWordIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vyloRibbonDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -2%, 0) scale(1.03);
+  }
+}
+
+@keyframes vyloRibbonRotate {
+  0% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes vyloStop1 {
+  0%,
+  20% {
+    stop-color: #e8a090;
+  }
+  25%,
+  45% {
+    stop-color: #b8c4f0;
+  }
+  50%,
+  70% {
+    stop-color: #90d4b0;
+  }
+  75%,
+  95% {
+    stop-color: #e8c890;
+  }
+  100% {
+    stop-color: #e8a090;
+  }
+}
+
+@keyframes vyloStop2 {
+  0%,
+  20% {
+    stop-color: #b8c4f0;
+  }
+  25%,
+  45% {
+    stop-color: #90d4b0;
+  }
+  50%,
+  70% {
+    stop-color: #e8c890;
+  }
+  75%,
+  95% {
+    stop-color: #e8a090;
+  }
+  100% {
+    stop-color: #b8c4f0;
+  }
+}
+
+@keyframes vyloStop3 {
+  0%,
+  20% {
+    stop-color: #90d4b0;
+  }
+  25%,
+  45% {
+    stop-color: #e8c890;
+  }
+  50%,
+  70% {
+    stop-color: #e8a090;
+  }
+  75%,
+  95% {
+    stop-color: #b8c4f0;
+  }
+  100% {
+    stop-color: #90d4b0;
+  }
+}
+
+@media (max-width: 900px) {
+  .vylo-hero-preview {
+    padding-top: clamp(5rem, 10vh, 6.8rem);
+  }
+
+  .vylo-organic-svg {
+    width: min(118vw, 920px);
+    height: min(58vh, 560px);
+    transform: translateY(6vh);
+  }
+
+  .vylo-flow-path-glow {
+    stroke-width: 132;
+  }
+
+  .vylo-flow-path {
+    stroke-width: 108;
+  }
+}
+
+@media (max-width: 640px) {
+  .vylo-hero-headline {
+    font-size: clamp(3.7rem, 22vw, 7.6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    white-space: normal;
+  }
+
+  .vylo-word-2 {
+    margin-left: 0.1em;
+  }
+
+  .vylo-tm {
+    margin-left: 0.08em;
+  }
+
+  .vylo-organic-svg {
+    width: min(132vw, 780px);
+    height: min(56vh, 440px);
+    transform: translateY(10vh) scale(0.96);
+  }
+
+  .vylo-flow-path-glow {
+    stroke-width: 102;
+  }
+
+  .vylo-flow-path {
+    stroke-width: 82;
+  }
+
+  .vylo-flow-highlight {
+    stroke-width: 16;
+  }
+
+  .vylo-hero-subtitle {
+    font-size: clamp(0.95rem, 4vw, 1.04rem);
+    line-height: 1.38;
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vylo-word,
+  .vylo-organic-svg,
+  .vylo-flow-group,
+  .vylo-flow-stop-1,
+  .vylo-flow-stop-2,
+  .vylo-flow-stop-3 {
+    animation: none !important;
+    opacity: 1;
+    transform: none !important;
+  }
+}

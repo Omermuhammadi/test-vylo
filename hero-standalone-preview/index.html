@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vylo Hero Standalone Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="vylo-hero-preview" aria-label="YourCreative-inspired hero preview">
+        <div class="vylo-hero-headline-wrap">
+          <h1 class="vylo-hero-headline" aria-label="Vylo Studio">
+            <span class="vylo-word vylo-word-1">Vylo</span>
+            <span class="vylo-word vylo-word-2">Studio</span>
+            <sup class="vylo-tm vylo-word vylo-word-3">TM</sup>
+          </h1>
+        </div>
+
+        <div class="vylo-organic-layer" aria-hidden="true">
+          <svg class="vylo-organic-svg" viewBox="0 0 900 900" role="presentation">
+            <defs>
+              <linearGradient id="vyloFlowGradient" x1="10%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" class="vylo-flow-stop vylo-flow-stop-1" />
+                <stop offset="50%" class="vylo-flow-stop vylo-flow-stop-2" />
+                <stop offset="100%" class="vylo-flow-stop vylo-flow-stop-3" />
+              </linearGradient>
+
+              <filter id="vyloGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="16" result="blur" />
+                <feColorMatrix
+                  in="blur"
+                  type="matrix"
+                  values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1.1 0"
+                />
+              </filter>
+            </defs>
+
+            <g class="vylo-flow-group">
+              <path
+                class="vylo-flow-path-glow"
+                d="M180 430C260 275 430 255 530 405C625 545 760 525 720 405C675 260 500 255 430 420C355 590 175 595 150 470C130 370 145 305 220 240"
+              />
+              <path
+                class="vylo-flow-path"
+                d="M180 430C260 275 430 255 530 405C625 545 760 525 720 405C675 260 500 255 430 420C355 590 175 595 150 470C130 370 145 305 220 240"
+              />
+              <path
+                class="vylo-flow-highlight"
+                d="M214 390C285 292 416 286 496 406C572 521 672 512 648 422"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="vylo-hero-subtitle-wrap">
+          <p class="vylo-hero-subtitle">
+            A digital growth agency helping small businesses scale. We solve the
+            complicated.
+          </p>
+        </div>
+      </section>
+
+      <section class="plan-panel" aria-label="Implementation plan">
+        <h2>Implementation Plan</h2>
+        <ol>
+          <li>Use a bold two-word hero lockup with TM micro-mark for premium brand recall.</li>
+          <li>Place a soft, flowing ribbon form in the center to emulate a modern creative-agency mood.</li>
+          <li>Animate the gradient stops and path group slowly for ambient motion without distraction.</li>
+          <li>Keep copy concise and centered to maintain clarity and conversion-focused hierarchy.</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
